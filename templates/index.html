@@ -58,7 +58,7 @@
             flex-direction: column;
             gap: 20px;
             width: 100%;
-            max-width: 1120px;
+            max-width: 1200px;
         }
 
         @media (min-width: 920px) {
@@ -284,18 +284,15 @@
         }
 
         .maps-wrapper {
-            display: flex;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
             gap: 20px;
             width: 100%;
-            max-width: 1120px;
+            max-width: 1200px;
             margin-top: 34px;
-            justify-content: center;
         }
 
         .map-container {
-            flex: 1;
-            min-width: 340px;
             height: 350px;
             background: #020911;
             border: 1px solid var(--border-cyan);
@@ -312,6 +309,22 @@
             color: var(--neon-blue-soft);
             border-bottom: 1px solid rgba(0, 229, 255, 0.22);
             letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .map-header a {
+            color: var(--neon-blue);
+            font-size: 10px;
+            text-decoration: none;
+            opacity: 0.85;
+        }
+
+        .map-header a:hover {
+            opacity: 1;
+            text-decoration: underline;
         }
 
         iframe {
@@ -369,7 +382,7 @@
             <div class="result-panel" style="border-left: 4px solid {% if is_risk %}var(--neon-red){% else %}var(--terminal-green){% endif %};">
                 <h3 style="margin:0; font-family: 'Share Tech Mono', monospace; color: {% if is_risk %}var(--neon-red){% else %}var(--terminal-green){% endif %};">
                     {% if is_risk %}
-                        🚨 RISCOS DETECTADOS (SCORE: {{ data.risk_score }}/100)
+                        🚨 RISCOS DETETADOS (SCORE: {{ data.risk_score }}/100)
                     {% else %}
                         ✅ URL PARECE SEGURA (SCORE: {{ data.risk_score }}/100)
                     {% endif %}
@@ -408,7 +421,7 @@
                         </div>
                     {% else %}
                         <div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: #7fb3c8;">
-                            [{{ data.vt or 'NENHUM REGISTRO PRÉVIO ENCONTRADO NA API GLOBAL' }}]
+                            [{{ data.vt or 'NENHUM REGISTO PRÉVIO ENCONTRADO NA API GLOBAL' }}]
                         </div>
                     {% endif %}
                 </div>
@@ -419,7 +432,7 @@
                     <div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: #8ecae6; display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
                         <div>REGISTRADOR: <span style="color:#fff;">{{ data.whois.registrar }}</span></div>
                         <div>LOCALIDADE: <span style="color:#fff;">{{ data.whois.country }}</span></div>
-                        <div>REGISTRO: <span style="color:#fff;">{{ data.whois.creation_date }}</span></div>
+                        <div>REGISTO: <span style="color:#fff;">{{ data.whois.creation_date }}</span></div>
                         <div>EXPIRAÇÃO: <span style="color:#fff;">{{ data.whois.expiration_date }}</span></div>
                     </div>
                 </div>
@@ -438,7 +451,7 @@
         {% if data %}
         <div class="screenshot-container">
             <div class="map-header" style="margin-bottom: 10px; border-radius: 2px;">
-                <i class="fa-solid fa-desktop"></i> REMOTE VISUAL SCREENSHOT
+                <span><i class="fa-solid fa-desktop"></i> REMOTE VISUAL SCREENSHOT</span>
             </div>
             <div class="screenshot-frame">
                 <img src="{{ data.screenshot }}" alt="Navegação Visual Automatizada"
@@ -453,35 +466,89 @@
 
     <div class="maps-wrapper">
         <div class="map-container">
-            <div class="map-header">CHECK POINT THREAT MAP</div>
-            <iframe src="https://threatmap.checkpoint.com/" loading="lazy" referrerpolicy="no-referrer"></iframe>
-        </div>
-        <div class="map-container">
-            <div class="map-header">KASPERSKY CYBERMAP</div>
-            <iframe id="kaspersky-frame" src="https://cybermap.kaspersky.com/pt" loading="lazy" referrerpolicy="no-referrer"></iframe>
-            <div id="kaspersky-fallback" class="iframe-fallback">
+            <div class="map-header">
+                <span>CHECK POINT THREAT MAP</span>
+                <a href="https://threatmap.checkpoint.com/" target="_blank" rel="noopener noreferrer">EXTERNO</a>
+            </div>
+            <iframe class="threat-frame" src="https://threatmap.checkpoint.com/" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <div class="iframe-fallback">
                 <span>Ligação bloqueada pelo servidor de origem (X-Frame-Options).</span>
-                <a href="https://cybermap.kaspersky.com/pt" target="_blank" rel="noopener noreferrer">Abrir Kaspersky Cybermap num novo separador</a>
+                <a href="https://threatmap.checkpoint.com/" target="_blank" rel="noopener noreferrer">Abrir Check Point Threat Map</a>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <div class="map-header">
+                <span>KASPERSKY CYBERMAP</span>
+                <a href="https://cybermap.kaspersky.com/pt" target="_blank" rel="noopener noreferrer">EXTERNO</a>
+            </div>
+            <iframe class="threat-frame" src="https://cybermap.kaspersky.com/pt" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <div class="iframe-fallback">
+                <span>Ligação bloqueada pelo servidor de origem (X-Frame-Options).</span>
+                <a href="https://cybermap.kaspersky.com/pt" target="_blank" rel="noopener noreferrer">Abrir Kaspersky Cybermap</a>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <div class="map-header">
+                <span>RADWARE LIVE THREAT MAP</span>
+                <a href="https://livethreatmap.radware.com/" target="_blank" rel="noopener noreferrer">EXTERNO</a>
+            </div>
+            <iframe class="threat-frame" src="https://livethreatmap.radware.com/" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <div class="iframe-fallback">
+                <span>Ligação bloqueada pelo servidor de origem (X-Frame-Options).</span>
+                <a href="https://livethreatmap.radware.com/" target="_blank" rel="noopener noreferrer">Abrir Radware Live Threat Map</a>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <div class="map-header">
+                <span>BRANDEFENSE THREAT MAP</span>
+                <a href="https://threatmap.brandefense.io/" target="_blank" rel="noopener noreferrer">EXTERNO</a>
+            </div>
+            <iframe class="threat-frame" src="https://threatmap.brandefense.io/" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <div class="iframe-fallback">
+                <span>Ligação bloqueada pelo servidor de origem (X-Frame-Options).</span>
+                <a href="https://threatmap.brandefense.io/" target="_blank" rel="noopener noreferrer">Abrir Brandefense Threat Map</a>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <div class="map-header">
+                <span>TRUST NO TRUST / OFFSEQ MIRAGE</span>
+                <a href="https://www.looksmart.ro/trustnotrust/threatmap/" target="_blank" rel="noopener noreferrer">EXTERNO</a>
+            </div>
+            <iframe class="threat-frame" src="https://www.looksmart.ro/trustnotrust/threatmap/" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <div class="iframe-fallback">
+                <span>Ligação bloqueada pelo servidor de origem (X-Frame-Options).</span>
+                <a href="https://www.looksmart.ro/trustnotrust/threatmap/" target="_blank" rel="noopener noreferrer">Abrir Trust No Trust Map</a>
             </div>
         </div>
     </div>
 
     <script>
-        const ksFrame = document.getElementById("kaspersky-frame");
-        const ksFallback = document.getElementById("kaspersky-fallback");
-        if (ksFrame && ksFallback) {
+        document.querySelectorAll(".map-container").forEach((card) => {
+            const frame = card.querySelector(".threat-frame");
+            const fallback = card.querySelector(".iframe-fallback");
+            if (!frame || !fallback) return;
+
+            frame.addEventListener("error", () => {
+                frame.style.display = "none";
+                fallback.style.display = "flex";
+            });
+
             setTimeout(() => {
                 try {
-                    const doc = ksFrame.contentDocument || ksFrame.contentWindow.document;
+                    const doc = frame.contentDocument || frame.contentWindow.document;
                     if (!doc || doc.body.innerHTML.trim() === "") {
-                        ksFrame.style.display = "none";
-                        ksFallback.style.display = "flex";
+                        frame.style.display = "none";
+                        fallback.style.display = "flex";
                     }
                 } catch (e) {
                     // Em cenários cross-origin restritos, o navegador bloqueia a leitura do DOM.
                 }
-            }, 4500);
-        }
+            }, 5000);
+        });
     </script>
 </body>
 </html>
