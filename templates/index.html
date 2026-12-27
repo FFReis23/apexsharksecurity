@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
     <meta charset="utf-8" />
@@ -58,7 +58,7 @@
             flex-direction: column;
             gap: 20px;
             width: 100%;
-            max-width: 1200px;
+            max-width: 1120px;
         }
 
         @media (min-width: 920px) {
@@ -288,7 +288,7 @@
             grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
             gap: 20px;
             width: 100%;
-            max-width: 1200px;
+            max-width: 1120px;
             margin-top: 34px;
         }
 
@@ -332,25 +332,6 @@
             height: 316px;
             border: none;
             filter: brightness(0.82) contrast(1.2) hue-rotate(15deg);
-        }
-
-        .iframe-fallback {
-            display: none;
-            height: 316px;
-            padding: 20px;
-            text-align: center;
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 12px;
-            color: #8ecae6;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .iframe-fallback a {
-            color: var(--neon-blue);
-            text-decoration: underline;
         }
     </style>
 </head>
@@ -470,23 +451,7 @@
                 <span>CHECK POINT THREAT MAP</span>
                 <a href="https://threatmap.checkpoint.com/" target="_blank" rel="noopener noreferrer">EXTERNO</a>
             </div>
-            <iframe class="threat-frame" src="https://threatmap.checkpoint.com/" loading="lazy" referrerpolicy="no-referrer"></iframe>
-            <div class="iframe-fallback">
-                <span>Ligação bloqueada pelo servidor de origem (X-Frame-Options).</span>
-                <a href="https://threatmap.checkpoint.com/" target="_blank" rel="noopener noreferrer">Abrir Check Point Threat Map</a>
-            </div>
-        </div>
-
-        <div class="map-container">
-            <div class="map-header">
-                <span>KASPERSKY CYBERMAP</span>
-                <a href="https://cybermap.kaspersky.com/pt" target="_blank" rel="noopener noreferrer">EXTERNO</a>
-            </div>
-            <iframe class="threat-frame" src="https://cybermap.kaspersky.com/pt" loading="lazy" referrerpolicy="no-referrer"></iframe>
-            <div class="iframe-fallback">
-                <span>Ligação bloqueada pelo servidor de origem (X-Frame-Options).</span>
-                <a href="https://cybermap.kaspersky.com/pt" target="_blank" rel="noopener noreferrer">Abrir Kaspersky Cybermap</a>
-            </div>
+            <iframe src="https://threatmap.checkpoint.com/" loading="lazy" referrerpolicy="no-referrer"></iframe>
         </div>
 
         <div class="map-container">
@@ -494,61 +459,8 @@
                 <span>RADWARE LIVE THREAT MAP</span>
                 <a href="https://livethreatmap.radware.com/" target="_blank" rel="noopener noreferrer">EXTERNO</a>
             </div>
-            <iframe class="threat-frame" src="https://livethreatmap.radware.com/" loading="lazy" referrerpolicy="no-referrer"></iframe>
-            <div class="iframe-fallback">
-                <span>Ligação bloqueada pelo servidor de origem (X-Frame-Options).</span>
-                <a href="https://livethreatmap.radware.com/" target="_blank" rel="noopener noreferrer">Abrir Radware Live Threat Map</a>
-            </div>
-        </div>
-
-        <div class="map-container">
-            <div class="map-header">
-                <span>BRANDEFENSE THREAT MAP</span>
-                <a href="https://threatmap.brandefense.io/" target="_blank" rel="noopener noreferrer">EXTERNO</a>
-            </div>
-            <iframe class="threat-frame" src="https://threatmap.brandefense.io/" loading="lazy" referrerpolicy="no-referrer"></iframe>
-            <div class="iframe-fallback">
-                <span>Ligação bloqueada pelo servidor de origem (X-Frame-Options).</span>
-                <a href="https://threatmap.brandefense.io/" target="_blank" rel="noopener noreferrer">Abrir Brandefense Threat Map</a>
-            </div>
-        </div>
-
-        <div class="map-container">
-            <div class="map-header">
-                <span>TRUST NO TRUST / OFFSEQ MIRAGE</span>
-                <a href="https://www.looksmart.ro/trustnotrust/threatmap/" target="_blank" rel="noopener noreferrer">EXTERNO</a>
-            </div>
-            <iframe class="threat-frame" src="https://www.looksmart.ro/trustnotrust/threatmap/" loading="lazy" referrerpolicy="no-referrer"></iframe>
-            <div class="iframe-fallback">
-                <span>Ligação bloqueada pelo servidor de origem (X-Frame-Options).</span>
-                <a href="https://www.looksmart.ro/trustnotrust/threatmap/" target="_blank" rel="noopener noreferrer">Abrir Trust No Trust Map</a>
-            </div>
+            <iframe src="https://livethreatmap.radware.com/" loading="lazy" referrerpolicy="no-referrer"></iframe>
         </div>
     </div>
-
-    <script>
-        document.querySelectorAll(".map-container").forEach((card) => {
-            const frame = card.querySelector(".threat-frame");
-            const fallback = card.querySelector(".iframe-fallback");
-            if (!frame || !fallback) return;
-
-            frame.addEventListener("error", () => {
-                frame.style.display = "none";
-                fallback.style.display = "flex";
-            });
-
-            setTimeout(() => {
-                try {
-                    const doc = frame.contentDocument || frame.contentWindow.document;
-                    if (!doc || doc.body.innerHTML.trim() === "") {
-                        frame.style.display = "none";
-                        fallback.style.display = "flex";
-                    }
-                } catch (e) {
-                    // Em cenários cross-origin restritos, o navegador bloqueia a leitura do DOM.
-                }
-            }, 5000);
-        });
-    </script>
 </body>
 </html>
