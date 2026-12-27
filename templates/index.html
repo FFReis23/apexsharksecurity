@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-PT">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -457,28 +457,28 @@
             <iframe src="https://threatmap.checkpoint.com/" loading="lazy" referrerpolicy="no-referrer"></iframe>
         </div>
         <div class="map-container">
-            <div class="map-header">FORTIGUARD THREAT MAP</div>
-            <iframe id="fortiguard-frame" src="https://threatmap.fortiguard.com/" loading="lazy" referrerpolicy="no-referrer"></iframe>
-            <div id="fortiguard-fallback" class="iframe-fallback">
-                <span>Conexão bloqueada pelo servidor de origem (X-Frame-Options).</span>
-                <a href="https://threatmap.fortiguard.com/" target="_blank" rel="noopener noreferrer">Abrir FortiGuard Threat Map em nova aba</a>
+            <div class="map-header">KASPERSKY CYBERMAP</div>
+            <iframe id="kaspersky-frame" src="https://cybermap.kaspersky.com/pt" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <div id="kaspersky-fallback" class="iframe-fallback">
+                <span>Ligação bloqueada pelo servidor de origem (X-Frame-Options).</span>
+                <a href="https://cybermap.kaspersky.com/pt" target="_blank" rel="noopener noreferrer">Abrir Kaspersky Cybermap num novo separador</a>
             </div>
         </div>
     </div>
 
     <script>
-        const fgFrame = document.getElementById("fortiguard-frame");
-        const fgFallback = document.getElementById("fortiguard-fallback");
-        if (fgFrame && fgFallback) {
+        const ksFrame = document.getElementById("kaspersky-frame");
+        const ksFallback = document.getElementById("kaspersky-fallback");
+        if (ksFrame && ksFallback) {
             setTimeout(() => {
                 try {
-                    const doc = fgFrame.contentDocument || fgFrame.contentWindow.document;
+                    const doc = ksFrame.contentDocument || ksFrame.contentWindow.document;
                     if (!doc || doc.body.innerHTML.trim() === "") {
-                        fgFrame.style.display = "none";
-                        fgFallback.style.display = "flex";
+                        ksFrame.style.display = "none";
+                        ksFallback.style.display = "flex";
                     }
                 } catch (e) {
-                    // Em cross-origin, se não carregou nada visualmente após timeout, mantém o iframe ou exibe fallback se necessário
+                    // Em cenários cross-origin restritos, o navegador bloqueia a leitura do DOM.
                 }
             }, 4500);
         }
