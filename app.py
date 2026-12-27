@@ -38,10 +38,6 @@ EXTENSOES_PERIGOSAS = [
     ".exe", ".msi", ".bat", ".cmd", ".scr", ".vbs", ".js", ".jar", ".zip", ".rar", ".7z",
 ]
 
-HTTP_HEADERS = {
-    "User-Agent": "ApexShark-IntelUnit/1.1 (+https://localhost)",
-}
-
 
 def normalize_url(raw_url: str) -> str:
     cleaned = raw_url.strip()
@@ -72,10 +68,10 @@ def check_virustotal(url: str):
         if response.status_code == 404:
             return "Não analisado"
         if response.status_code == 429:
-            return "Limite de requisições (Rate Limit)"
+            return "Limite de pedidos (Rate Limit)"
         return f"Erro HTTP {response.status_code}"
     except requests.RequestException:
-        return "Erro de conexão"
+        return "Erro de ligação"
 
 
 def levenshtein_distance(s1: str, s2: str) -> int:
@@ -130,42 +126,41 @@ def analyze_url_behavior(url: str):
     domain = (ext.domain or "").lower()
 
     if "@" in netloc:
-        reasons.append("Presença de '@' na autoridade da URL (técnica clássica de mascaramento de destino).")
+        reasons.append("Presença de '@' na autoridade da URL (técnica clássica de ocultação de destino).")
 
     if "xn--" in netloc:
-        reasons.append("Domínio IDN/Punycode detectado (risco de ataque homógrafo).")
+        reasons.append("Domínio IDN/Punycode detetado (risco de ataque homógrafo).")
 
     for e in EXTENSOES_PERIGOSAS:
         if path.endswith(e):
-            reasons.append(f"O link aponta diretamente para um arquivo executável ou compactado perigoso ({e}).")
+            reasons.append(f"A ligação aponta diretamente para um ficheiro executável ou comprimido perigoso ({e}).")
 
     host_only = netloc.split(":")[0]
     if re.match(r"^\d{1,3}(\.\d{1,3}){3}$", host_only):
         reasons.append("A URL utiliza um endereço IP direto em vez de um nome de domínio.")
 
     if any(s == host_only or host_only.endswith("." + s) for s in URL_SHORTENERS):
-        reasons.append("Uso de encurtador de links detectado, podendo ocultar o destino final.")
+        reasons.append("Utilização de encurtador de ligações detetada, podendo ocultar o destino final.")
 
     if ext.suffix in SUSPICIOUS_TLDS:
         reasons.append(f"O domínio utiliza uma terminação (.{ext.suffix}) frequentemente associada a abusos.")
 
     if parsed.scheme == "http":
-        reasons.append("A conexão inicial usa HTTP não criptografado.")
+        reasons.append("A ligação inicial utiliza HTTP não cifrado.")
 
     for legit in DOMINIOS_LEGITIMOS:
         if domain and domain != legit:
             dist = levenshtein_distance(domain, legit)
             if 0 < dist <= 2:
-                reasons.append(f"Possível Typosquatting: domínio '{domain}' muito similar a '{legit.capitalize()}'.")
+                reasons.append(f"Possível Typosquatting: domínio '{domain}' muito semelhante a '{legit.capitalize()}'.")
 
     url_lower = url.lower()
     for palavra in PALAVRAS_SUSPEITAS:
         if re.search(rf"\b{re.escape(palavra)}\b", path + "?" + parsed.query.lower()) or (
             palavra in url_lower and palavra != domain and len(palavra) >= 6
         ):
-            reasons.append(f"Termo sensível de engenharia social detectado na URL: '{palavra}'.")
+            reasons.append(f"Termo sensível de engenharia social detetado na URL: '{palavra}'.")
 
-    # Remove duplicatas preservando ordem
     return list(dict.fromkeys(reasons))
 
 
