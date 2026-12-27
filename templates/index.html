@@ -3,47 +3,65 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ApexShark Security| Intel Unit</title>
+    <title>ApexShark Security | Intel Unit</title>
     <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --neon-blue: #547fb3;
-            --neon-red: #ff4d4d;
-            --terminal-green: #00ff41;
-            --bg-dark: #0b1e33;
+            --neon-blue: #00e5ff;
+            --neon-blue-soft: #67e8f9;
+            --neon-red: #ff4d6d;
+            --terminal-green: #00ff88;
+            --bg-dark: #061320;
+            --panel-bg: rgba(9, 28, 48, 0.92);
+            --border-cyan: rgba(0, 229, 255, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
             font-family: 'Roboto', sans-serif;
             background-color: var(--bg-dark);
-            color: #fff;
+            color: #e6f7ff;
             margin: 0;
-            background-image: radial-gradient(circle at top, #162a44 0%, #0b1e33 80%);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.16) 0%, rgba(6, 19, 32, 0.95) 65%),
+                linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px, 28px 28px;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 50px 20px;
+            padding: 44px 20px;
         }
 
-        .header { text-align: center; margin-bottom: 30px; }
-        h1 { 
-            font-family: 'Share Tech Mono', monospace; 
-            letter-spacing: 5px; font-size: 24px; text-transform: uppercase; 
-            text-shadow: 0 0 15px var(--neon-blue);
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
         }
 
-        /* Layout em Grid para acomodar o screenshot se houver dados */
+        h1 {
+            font-family: 'Share Tech Mono', monospace;
+            letter-spacing: 6px;
+            font-size: 26px;
+            margin: 0;
+            color: var(--neon-blue-soft);
+            text-transform: uppercase;
+            text-shadow: 0 0 12px rgba(0, 229, 255, 0.65), 0 0 28px rgba(0, 229, 255, 0.25);
+        }
+
         .main-layout {
             display: flex;
             flex-direction: column;
             gap: 20px;
             width: 100%;
-            max-width: 1100px;
+            max-width: 1120px;
         }
 
-        @media(min-width: 900px) {
+        @media (min-width: 920px) {
             .main-layout.has-results {
                 display: grid;
                 grid-template-columns: 1fr 380px;
@@ -51,99 +69,276 @@
             }
         }
 
-        .container { 
-            width: 100%; background: rgba(16, 38, 64, 0.9); 
-            padding: 30px; border-radius: 4px; border: 1px solid rgba(84, 127, 179, 0.3);
-            box-shadow: 0 0 30px rgba(0,0,0,0.8);
-            box-sizing: border-box;
+        .container {
+            width: 100%;
+            background: var(--panel-bg);
+            padding: 28px;
+            border-radius: 4px;
+            border: 1px solid var(--border-cyan);
+            box-shadow: 0 0 32px rgba(0, 229, 255, 0.09), 0 18px 40px rgba(0, 0, 0, 0.65);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(0, 229, 255, 0.025) 0px,
+                rgba(0, 229, 255, 0.025) 1px,
+                transparent 1px,
+                transparent 4px
+            );
         }
 
         .terminal-box {
-            background: #000; border: 1px solid #1a3a5a; padding: 10px;
-            font-family: 'Share Tech Mono', monospace; font-size: 11px;
-            color: var(--terminal-green); margin-bottom: 20px;
+            background: #020911;
+            border: 1px solid rgba(0, 229, 255, 0.28);
+            border-left: 3px solid var(--neon-blue);
+            padding: 12px 14px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px;
+            color: var(--terminal-green);
+            margin-bottom: 20px;
+            line-height: 1.55;
         }
 
-        .input-group { display: flex; gap: 10px; margin-bottom: 25px; }
-        input[type="text"] { 
-            flex: 1; padding: 15px; background: rgba(0, 0, 0, 0.5); 
-            color: var(--terminal-green); border: 1px solid #2c3e50; outline: none;
-            font-family: 'Share Tech Mono';
+        .terminal-box .cyan-tag {
+            color: var(--neon-blue-soft);
         }
 
-        .btn-verificar { 
-            padding: 0 25px; background: var(--neon-blue); color: white; 
-            border: none; cursor: pointer; font-weight: bold; font-family: 'Share Tech Mono';
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 22px;
         }
 
-        /* ESTILO DOS RESULTADOS */
+        input[type="text"] {
+            flex: 1;
+            padding: 14px 16px;
+            background: rgba(2, 10, 19, 0.85);
+            color: var(--neon-blue-soft);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            border-radius: 3px;
+            outline: none;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.28);
+        }
+
+        .btn-verificar {
+            padding: 0 26px;
+            background: linear-gradient(180deg, #18ecff 0%, #00b8d4 100%);
+            color: #03111d;
+            border: 1px solid var(--neon-blue-soft);
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-family: 'Share Tech Mono', monospace;
+            box-shadow: 0 0 16px rgba(0, 229, 255, 0.35);
+            transition: transform 0.12s, filter 0.2s;
+        }
+
+        .btn-verificar:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
         .result-panel {
-            margin-bottom: 25px; padding: 20px;
-            background: rgba(0,0,0,0.3);
+            margin-bottom: 22px;
+            padding: 20px;
+            background: rgba(2, 10, 19, 0.65);
+            border: 1px solid rgba(0, 229, 255, 0.18);
+            border-radius: 3px;
         }
-        .reason-list { list-style: none; padding: 0; font-size: 13px; color: #ced4da; }
-        .reason-list li { margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px; }
 
-        /* Módulos internos do painel de resultados */
-        .intel-section {
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 1px solid #1a3a5a;
+        .reason-list {
+            list-style: none;
+            padding: 0;
+            margin: 12px 0 0;
+            font-size: 13px;
+            color: #d6eef8;
         }
+
+        .reason-list li {
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(0, 229, 255, 0.08);
+            padding-bottom: 8px;
+        }
+
+        .intel-section {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(0, 229, 255, 0.2);
+        }
+
         .intel-title {
-            font-family: 'Share Tech Mono';
+            font-family: 'Share Tech Mono', monospace;
             font-size: 12px;
             color: var(--neon-blue);
-            margin-bottom: 8px;
+            margin-bottom: 10px;
             text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        /* Grid do VirusTotal */
         .vt-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 8px;
-            font-family: 'Share Tech Mono';
+            font-family: 'Share Tech Mono', monospace;
             text-align: center;
-            margin-top: 5px;
         }
-        .vt-card { padding: 6px; background: #000; border: 1px solid #1a3a5a; border-radius: 2px; }
-        .vt-label { block; font-size: 9px; color: #666; }
-        .vt-value { block; font-size: 14px; font-weight: bold; }
 
-        .btn-secondary { 
-            display: flex; align-items: center; justify-content: center; gap: 10px; 
-            padding: 12px; text-decoration: none; font-weight: bold; font-size: 12px; 
-            margin-bottom: 10px; text-transform: uppercase; border-radius: 4px;
-            box-sizing: border-box;
+        .vt-card {
+            padding: 8px 6px;
+            background: #020911;
+            border: 1px solid rgba(0, 229, 255, 0.22);
+            border-radius: 3px;
         }
-        .btn-leak { color: var(--neon-red); border: 1px solid var(--neon-red); }
-        .btn-bitwarden { color: var(--neon-blue); border: 1px solid var(--neon-blue); }
 
-        /* Container do Screenshot Lateral */
+        .vt-label {
+            display: block;
+            font-size: 9px;
+            color: #7fb3c8;
+            margin-bottom: 3px;
+        }
+
+        .vt-value {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .btn-secondary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 0.8px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            border-radius: 3px;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-secondary:last-child {
+            margin-bottom: 0;
+        }
+
+        .btn-leak {
+            color: #ff758f;
+            background: rgba(255, 77, 109, 0.07);
+            border: 1px solid rgba(255, 77, 109, 0.55);
+        }
+
+        .btn-leak:hover {
+            background: rgba(255, 77, 109, 0.16);
+            box-shadow: 0 0 14px rgba(255, 77, 109, 0.22);
+        }
+
+        .btn-bitwarden {
+            color: var(--neon-blue-soft);
+            background: rgba(0, 229, 255, 0.07);
+            border: 1px solid rgba(0, 229, 255, 0.55);
+        }
+
+        .btn-bitwarden:hover {
+            background: rgba(0, 229, 255, 0.16);
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.24);
+        }
+
         .screenshot-container {
-            background: rgba(16, 38, 64, 0.9);
-            border: 1px solid rgba(84, 127, 179, 0.3);
+            background: var(--panel-bg);
+            border: 1px solid var(--border-cyan);
+            border-radius: 4px;
             padding: 15px;
-            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+            box-shadow: 0 0 28px rgba(0, 229, 255, 0.08);
         }
+
         .screenshot-frame {
-            background: #000;
-            border: 1px solid #1a3a5a;
+            background: #020911;
+            border: 1px solid rgba(0, 229, 255, 0.25);
             aspect-ratio: 4/3;
             overflow: hidden;
+            border-radius: 2px;
         }
+
         .screenshot-frame img {
             width: 100%;
             height: 100%;
-            object-cover: cover;
-            filter: brightness(0.8) contrast(1.1);
+            object-fit: cover;
+            filter: brightness(0.88) contrast(1.15) saturate(1.1);
         }
 
-        .maps-wrapper { display: flex; flex-wrap: wrap; gap: 20px; width: 100%; max-width: 1200px; margin-top: 40px; justify-content: center; }
-        .map-container { flex: 1; min-width: 350px; height: 350px; background: #000; border: 1px solid #1a3a5a; }
-        .map-header { padding: 8px; font-family: 'Share Tech Mono'; font-size: 10px; background: #111; color: var(--neon-blue); }
-        iframe { width: 100%; height: 310px; border: none; filter: brightness(0.7) contrast(1.2); }
+        .maps-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            width: 100%;
+            max-width: 1120px;
+            margin-top: 34px;
+            justify-content: center;
+        }
+
+        .map-container {
+            flex: 1;
+            min-width: 340px;
+            height: 350px;
+            background: #020911;
+            border: 1px solid var(--border-cyan);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .map-header {
+            padding: 8px 12px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            background: #07192c;
+            color: var(--neon-blue-soft);
+            border-bottom: 1px solid rgba(0, 229, 255, 0.22);
+            letter-spacing: 1px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 316px;
+            border: none;
+            filter: brightness(0.82) contrast(1.2) hue-rotate(15deg);
+        }
+
+        .iframe-fallback {
+            display: none;
+            height: 316px;
+            padding: 20px;
+            text-align: center;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px;
+            color: #8ecae6;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .iframe-fallback a {
+            color: var(--neon-blue);
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
@@ -152,14 +347,13 @@
     </div>
 
     <div class="main-layout {% if data %}has-results{% endif %}">
-        
         <div class="container">
             <div class="terminal-box">
-                <div>> SYSTEM STATUS: ONLINE</div>
-                <div>> INTEL_UNIT_ACTIVE...</div>
+                <div>&gt; SYSTEM STATUS: ONLINE <span class="cyan-tag">[CYBER-BLUE HUD]</span></div>
+                <div>&gt; INTEL_UNIT_ACTIVE...</div>
                 {% if data %}
-                <div>> TARGET RESOLVED: {{ data.domain }}</div>
-                <div>> RISK SCORE FACTOR: {{ data.risk_score }}/100</div>
+                <div>&gt; TARGET RESOLVED: <span class="cyan-tag">{{ data.domain }}</span></div>
+                <div>&gt; RISK SCORE FACTOR: {{ data.risk_score }}/100 (SCAN: {{ data.scan_time }})</div>
                 {% endif %}
             </div>
 
@@ -171,55 +365,58 @@
             </form>
 
             {% if data %}
-            <div class="result-panel" style="border-left: 4px solid {% if data.reasons or (data.vt and data.vt.malicious > 0) %}var(--neon-red){% else %}var(--terminal-green){% endif %};">
-                <h3 style="margin-top:0; font-family: 'Share Tech Mono'; color: {% if data.reasons or (data.vt and data.vt.malicious > 0) %}var(--neon-red){% else %}var(--terminal-green){% endif %};">
-                    {% if data.reasons or (data.vt and data.vt.malicious > 0) %}
+            {% set is_risk = data.reasons or (data.vt is mapping and data.vt.malicious > 0) %}
+            <div class="result-panel" style="border-left: 4px solid {% if is_risk %}var(--neon-red){% else %}var(--terminal-green){% endif %};">
+                <h3 style="margin:0; font-family: 'Share Tech Mono', monospace; color: {% if is_risk %}var(--neon-red){% else %}var(--terminal-green){% endif %};">
+                    {% if is_risk %}
                         🚨 RISCOS DETECTADOS (SCORE: {{ data.risk_score }}/100)
                     {% else %}
-                        ✅ URL PARECE SEGURA (SCORE: 0/100)
+                        ✅ URL PARECE SEGURA (SCORE: {{ data.risk_score }}/100)
                     {% endif %}
                 </h3>
-                
+
                 {% if data.reasons %}
                 <ul class="reason-list">
                     {% for reason in data.reasons %}
-                        <li><i class="fa-solid fa-angle-right text-slate-500 mr-1"></i> {{ reason | safe }}</li>
+                        <li><i class="fa-solid fa-angle-right" style="color: var(--neon-blue); margin-right: 6px;"></i> {{ reason }}</li>
                     {% endfor %}
                 </ul>
                 {% else %}
-                <p style="font-size: 13px; color: #ced4da;">Nenhum indicador de fraude ou comportamento malicioso foi acionado na estrutura desta URL.</p>
+                <p style="font-size: 13px; color: #bfe8f7; margin: 10px 0 0;">Nenhum indicador de fraude ou comportamento malicioso foi acionado na estrutura desta URL.</p>
                 {% endif %}
 
                 <div class="intel-section">
-                    <div class="intel-title">> VIRUSTOTAL ANALYSIS REPORT</div>
-                    {% if data.vt and data.vt != "Erro" and data.vt != "Não analisado" %}
+                    <div class="intel-title">&gt; VIRUSTOTAL ANALYSIS REPORT</div>
+                    {% if data.vt is mapping %}
                         <div class="vt-grid">
-                            <div class="vt-card" style="border-color: rgba(255,77,77,0.4)">
+                            <div class="vt-card" style="border-color: rgba(255,77,109,0.5)">
                                 <span class="vt-label">MALICIOUS</span>
                                 <span class="vt-value" style="color: var(--neon-red);">{{ data.vt.malicious }}</span>
                             </div>
-                            <div class="vt-card" style="border-color: rgba(234,179,8,0.4)">
+                            <div class="vt-card" style="border-color: rgba(234,179,8,0.5)">
                                 <span class="vt-label">SUSPICIOUS</span>
-                                <span class="vt-value" style="color: #eab308;">{{ data.vt.suspicious }}</span>
+                                <span class="vt-value" style="color: #facc15;">{{ data.vt.suspicious }}</span>
                             </div>
-                            <div class="vt-card">
+                            <div class="vt-card" style="border-color: rgba(0,255,136,0.4)">
                                 <span class="vt-label">CLEAN</span>
                                 <span class="vt-value" style="color: var(--terminal-green);">{{ data.vt.harmless }}</span>
                             </div>
                             <div class="vt-card">
                                 <span class="vt-label">UNKNOWN</span>
-                                <span class="vt-value" style="color: #888;">{{ data.vt.undetected }}</span>
+                                <span class="vt-value" style="color: #7fb3c8;">{{ data.vt.undetected }}</span>
                             </div>
                         </div>
                     {% else %}
-                        <div style="font-family: 'Share Tech Mono'; font-size: 11px; color: #666;">[NENHUM REGISTRO PRÉVIO ENCONTRADO NA API GLOBAL]</div>
+                        <div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: #7fb3c8;">
+                            [{{ data.vt or 'NENHUM REGISTRO PRÉVIO ENCONTRADO NA API GLOBAL' }}]
+                        </div>
                     {% endif %}
                 </div>
 
                 {% if data.whois %}
                 <div class="intel-section">
-                    <div class="intel-title">> WHOIS INTEL DATA</div>
-                    <div style="font-family: 'Share Tech Mono'; font-size: 11px; color: #aaa; display: grid; grid-template-columns: 1fr 1fr; gap: 5px;">
+                    <div class="intel-title">&gt; WHOIS INTEL DATA</div>
+                    <div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; color: #8ecae6; display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
                         <div>REGISTRADOR: <span style="color:#fff;">{{ data.whois.registrar }}</span></div>
                         <div>LOCALIDADE: <span style="color:#fff;">{{ data.whois.country }}</span></div>
                         <div>REGISTRO: <span style="color:#fff;">{{ data.whois.creation_date }}</span></div>
@@ -230,40 +427,61 @@
             </div>
             {% endif %}
 
-            <a href="https://haveibeenpwned.com/" target="_blank" class="btn-secondary btn-leak">
+            <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-leak">
                 <i class="fas fa-user-secret"></i> CONSULTA SENHA VAZADA DARK WEB
             </a>
-            <a href="https://bitwarden.com/password-generator/" target="_blank" class="btn-secondary btn-bitwarden">
+            <a href="https://bitwarden.com/password-generator/" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-bitwarden">
                 <i class="fas fa-key"></i> GERADOR DE SENHAS BITWARDEN
             </a>
         </div>
 
         {% if data %}
         <div class="screenshot-container">
-            <div class="map-header" style="margin-bottom: 10px; border-bottom: 1px solid #1a3a5a; padding-bottom: 5px;">
+            <div class="map-header" style="margin-bottom: 10px; border-radius: 2px;">
                 <i class="fa-solid fa-desktop"></i> REMOTE VISUAL SCREENSHOT
             </div>
             <div class="screenshot-frame">
                 <img src="{{ data.screenshot }}" alt="Navegação Visual Automatizada"
-                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/000000/00ff41?text=Aguardando+Renderizacao...';">
+                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/020911/00e5ff?text=Aguardando+Renderizacao...';">
             </div>
-            <div style="font-family: 'Share Tech Mono'; font-size: 10px; color: #557db2; margin-top: 8px; text-align: center;">
+            <div style="font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--neon-blue-soft); margin-top: 8px; text-align: center;">
                 [IMAGEM COLETADA VIA SERVIDOR HEADLESS SEGURO]
             </div>
         </div>
         {% endif %}
-
     </div>
 
     <div class="maps-wrapper">
         <div class="map-container">
             <div class="map-header">CHECK POINT THREAT MAP</div>
-            <iframe src="https://threatmap.checkpoint.com/"></iframe>
+            <iframe src="https://threatmap.checkpoint.com/" loading="lazy" referrerpolicy="no-referrer"></iframe>
         </div>
         <div class="map-container">
             <div class="map-header">FORTIGUARD THREAT MAP</div>
-            <iframe src="https://threatmap.fortiguard.com/"></iframe>
+            <iframe id="fortiguard-frame" src="https://threatmap.fortiguard.com/" loading="lazy" referrerpolicy="no-referrer"></iframe>
+            <div id="fortiguard-fallback" class="iframe-fallback">
+                <span>Conexão bloqueada pelo servidor de origem (X-Frame-Options).</span>
+                <a href="https://threatmap.fortiguard.com/" target="_blank" rel="noopener noreferrer">Abrir FortiGuard Threat Map em nova aba</a>
+            </div>
         </div>
     </div>
+
+    <script>
+        const fgFrame = document.getElementById("fortiguard-frame");
+        const fgFallback = document.getElementById("fortiguard-fallback");
+        if (fgFrame && fgFallback) {
+            setTimeout(() => {
+                try {
+                    const doc = fgFrame.contentDocument || fgFrame.contentWindow.document;
+                    if (!doc || doc.body.innerHTML.trim() === "") {
+                        fgFrame.style.display = "none";
+                        fgFallback.style.display = "flex";
+                    }
+                } catch (e) {
+                    // Em cross-origin, se não carregou nada visualmente após timeout, mantém o iframe ou exibe fallback se necessário
+                }
+            }, 4500);
+        }
+    </script>
 </body>
 </html>
